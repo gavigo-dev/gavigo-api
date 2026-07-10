@@ -3,7 +3,7 @@ import dbConfig from '@/config/database'
 
 const schema = new mongoose.Schema(
     {
-        type: {
+        transactionType: {
             type: String,
             enum: ['income', 'expense'],
             required: true
@@ -25,16 +25,20 @@ const schema = new mongoose.Schema(
             enum: ['credit', 'pix', 'cash'],
             required: true
         },
-        dueDate: {
-            type: String,
-            required: true
-        },
         categoryId: {
+            type: String,
+            index: true
+        },
+        planId: {
+            type: String,
+            index: true
+        },
+        authorId: {
             type: String,
             required: true,
             index: true
         },
-        userId: {
+        workspaceId: {
             type: String,
             required: true,
             index: true

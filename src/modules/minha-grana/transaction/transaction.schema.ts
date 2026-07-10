@@ -4,23 +4,25 @@ const transactionTypeEnum = z.enum(['income', 'expense'])
 const paymentMethodEnum = z.enum(['credit', 'pix', 'cash'])
 
 export const TransactionCreateSchema = z.object({
-    type: transactionTypeEnum,
+    transactionType: transactionTypeEnum,
     name: z.string(),
     amount: z.number(),
     date: z.string(),
     paymentMethod: paymentMethodEnum,
-    dueDate: z.string(),
-    categoryId: z.string()
+    categoryId: z.string().optional(),
+    planId: z.string().optional(),
+    workspaceId: z.string(),
+    authorId: z.string()
 })
 
 export const TransactionUpdateSchema = z.object({
-    type: transactionTypeEnum.optional(),
+    transactionType: transactionTypeEnum.optional(),
     name: z.string().optional(),
     amount: z.number().optional(),
     date: z.string().optional(),
     paymentMethod: paymentMethodEnum.optional(),
-    dueDate: z.string().optional(),
-    categoryId: z.string().optional()
+    categoryId: z.string().optional(),
+    planId: z.string().optional()
 })
 
 export const TransactionFindByIdSchema = z.object({
