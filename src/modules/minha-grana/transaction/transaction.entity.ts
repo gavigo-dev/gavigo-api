@@ -3,9 +3,7 @@ import {
     TransactionCreateSchema,
     TransactionUpdateSchema
 } from './transaction.schema'
-
-export type TransactionType = 'income' | 'expense'
-export type PaymentMethod = 'credit' | 'pix' | 'cash'
+import { PaymentMethod, TransactionType } from '../types.shared'
 
 export interface Transaction {
     _id: string
