@@ -7,7 +7,7 @@ export default defineConfig({
         tsconfigPaths(),
         ...VitePluginNode({
             adapter: 'express',
-            appPath: './src/main.ts', // Express app export file (you will create this)
+            appPath: './main.ts', // Express app export file (you will create this)
             exportName: 'viteNodeApp' // Must match the export in server.ts
         })
     ],
