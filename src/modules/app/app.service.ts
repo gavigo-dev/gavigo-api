@@ -1,6 +1,6 @@
 import dbConfig from '@/config/database'
 import { dispatchError } from '@/shared/handlers/ErrorHandler'
-import { DATABASE_CONNECTION } from '../../core/constants/errors'
+import { DATABASE_CONNECTION } from '../../shared/constants/errors'
 
 export const checkDBConnection = async () => {
     try {

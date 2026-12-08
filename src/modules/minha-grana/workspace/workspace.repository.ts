@@ -1,4 +1,4 @@
-import { BaseRepository } from '@/core/repositories/base.repository'
+import { BaseRepository } from '@/shared/repositories/base.repository'
 import WorkspaceModel from './workspace.model'
 import {
     toWorkspaceDTO,

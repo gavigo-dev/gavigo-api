@@ -1,4 +1,4 @@
-import { DATABASE_CONNECTION } from '@/core/constants/errors'
+import { DATABASE_CONNECTION } from '@/shared/constants/errors'
 import { dispatchError } from '@/shared/handlers/ErrorHandler'
 import mongoose from 'mongoose'
 
