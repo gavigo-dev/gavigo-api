@@ -1,5 +1,5 @@
-import { INTERNAL_ERROR } from '@/core/constants/errors'
-import { ApiError } from '@/core/classes/ApiError.class'
+import { INTERNAL_ERROR } from '@/shared/constants/errors'
+import { ApiError } from '@/shared/classes/ApiError.class'
 import { dispatchError } from './ErrorHandler'
 import { ResponseHandler } from './types/ResponseHandlerTypes'
 

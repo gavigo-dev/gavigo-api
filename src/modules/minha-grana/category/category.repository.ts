@@ -1,4 +1,4 @@
-import { BaseRepository } from '@/core/repositories/base.repository'
+import { BaseRepository } from '@/shared/repositories/base.repository'
 import CategoryModel from './category.model'
 import { toCategoryDTO, CategoryCreate, CategoryDTO, CategoryUpdate } from './category.entity'
 

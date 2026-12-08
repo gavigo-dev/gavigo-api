@@ -1,4 +1,4 @@
-import { BaseRepository } from '@/core/repositories/base.repository'
+import { BaseRepository } from '@/shared/repositories/base.repository'
 import BillingModel from './billing.model'
 import { toBillingDTO, BillingCreate, BillingDTO, BillingUpdate } from './billing.entity'
 

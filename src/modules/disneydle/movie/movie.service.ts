@@ -16,8 +16,8 @@ import {
     ITEM_NOT_FOUND,
     LANGUAGE_NOT_PROVIDED,
     OPERATION_NOT_ALLOWED
-} from '@/core/constants/errors'
-import { GoogleUtils } from '@/core/classes/GoogleUtils'
+} from '@/shared/constants/errors'
+import { GoogleUtils } from '@/shared/classes/GoogleUtils'
 
 const guessStatus = {
     CORRECT: 'correct',

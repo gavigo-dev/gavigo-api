@@ -1,4 +1,4 @@
-import { BaseRepository } from '@/core/repositories/base.repository'
+import { BaseRepository } from '@/shared/repositories/base.repository'
 import MovieModel from './movie.model'
 import { toMovieDTO, MovieCreate, MovieDTO, MovieUpdate } from './movie.entity'
 
