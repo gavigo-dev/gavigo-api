@@ -1,6 +1,7 @@
 import path from 'path'
 import express from 'express'
 
+import appRouter from './modules/app/app.routes'
 import authRouter from './modules/auth/auth.routes'
 import usersApi from './modules/user/user.routes'
 import disneyApi from './modules/disneydle/movie/movie.routes'
@@ -13,6 +14,8 @@ const router = express.Router()
 router.get('/', (_req, res) => {
     res.sendFile(path.join(process.cwd(), 'public', 'index.html'))
 })
+
+router.use('/app', appRouter)
 
 router.use('/auth', authRouter)
 

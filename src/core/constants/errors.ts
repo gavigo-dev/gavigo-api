@@ -25,6 +25,18 @@ export const ITEM_NOT_FOUND: ErrorDataConstant = {
     status: 404
 }
 
+export const ROUTE_NOT_FOUND: ErrorDataConstant = {
+    code: 'ROUTE_NOT_FOUND',
+    message: 'This route does not exist',
+    status: 404
+}
+
+export const DATABASE_CONNECTION: ErrorDataConstant = {
+    code: 'DATABASE_CONNECTION',
+    message: 'Database connection error',
+    status: 500
+}
+
 // auth
 export const NO_TOKEN_PROVIDED: ErrorDataConstant = {
     code: 'NO_TOKEN_PROVIDED',

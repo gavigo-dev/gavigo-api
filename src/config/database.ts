@@ -1,3 +1,5 @@
+import { DATABASE_CONNECTION } from '@/core/constants/errors'
+import { dispatchError } from '@/shared/handlers/ErrorHandler'
 import mongoose from 'mongoose'
 
 function connect(dbName: string) {
@@ -6,7 +8,7 @@ function connect(dbName: string) {
             dbName
         })
     } catch (error) {
-        throw new Error('Failed to connect to the database')
+        dispatchError(DATABASE_CONNECTION)
     }
 }
 
