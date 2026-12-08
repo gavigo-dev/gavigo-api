@@ -1,5 +1,5 @@
 import { Request, Response } from 'express'
-import { ApiError } from '@/shared/classes/ApiError.class'
+import { ApiError } from '@/shared/classes/api-error.class'
 import { ROUTE_NOT_FOUND } from '@/shared/constants/errors'
 
 export const routeNotFound = async (req: Request, res: Response) => {

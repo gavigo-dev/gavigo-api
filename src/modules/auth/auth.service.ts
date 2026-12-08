@@ -1,8 +1,8 @@
-import RefreshTokenModel from './refreshToken.model'
+import RefreshTokenModel from './refresh-token.model'
 import { JwtPayload } from 'jsonwebtoken'
-import { AuthUtils } from '@/shared/classes/AuthUtils.class'
-import { ApiError } from '@/shared/classes/ApiError.class'
-import { dispatchError } from '@/shared/handlers/ErrorHandler'
+import { AuthUtils } from '@/shared/classes/auth-utils.class'
+import { ApiError } from '@/shared/classes/api-error.class'
+import { dispatchError } from '@/shared/handlers/error-handler'
 import { userRepository } from '../user/user.repository'
 import {
     AuthLoginSchema,

@@ -1,4 +1,4 @@
-import { dispatchError } from '@/shared/handlers/ErrorHandler'
+import { dispatchError } from '@/shared/handlers/error-handler'
 import { GeminiCountTokensSchema, GeminiMessageSchema } from './gemini.schema'
 import { GoogleGenAI } from '@google/genai'
 import { BAD_REQUEST } from '@/shared/constants/errors'

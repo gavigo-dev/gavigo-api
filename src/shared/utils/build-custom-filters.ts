@@ -1,5 +1,5 @@
 import { Model, Query } from 'mongoose'
-import { QueryOptions } from './queryParser'
+import { QueryOptions } from './query-parser'
 
 export interface BuildQueryResult<T> {
     query: Query<T[], T> // Mongoose query object

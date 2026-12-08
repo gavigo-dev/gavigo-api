@@ -1,5 +1,5 @@
-import { responseHandler } from '@/shared/handlers/ResponseHandler'
-import { parseQueryOptions } from '@/shared/utils/queryParser'
+import { responseHandler } from '@/shared/handlers/response-handler'
+import { parseQueryOptions } from '@/shared/utils/query-parser'
 import {
     WorkspaceFindByIdSchema,
     WorkspaceUpdateSchema,

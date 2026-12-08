@@ -1,6 +1,6 @@
 import { OPERATION_NOT_ALLOWED } from '@/shared/constants/errors'
-import { dispatchError } from '@/shared/handlers/ErrorHandler'
-import { QueryOptions } from '@/shared/utils/queryParser'
+import { dispatchError } from '@/shared/handlers/error-handler'
+import { QueryOptions } from '@/shared/utils/query-parser'
 import { UserCreate, UserUpdate } from './user.entity'
 import { userRepository } from './user.repository'
 

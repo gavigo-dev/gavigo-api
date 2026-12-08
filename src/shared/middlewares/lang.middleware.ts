@@ -1,4 +1,4 @@
-import { langs } from '@/shared/constants/supportedLanguages'
+import { langs } from '@/shared/constants/supported-languages'
 import { Request, Response, NextFunction } from 'express'
 
 export const requireLang = (

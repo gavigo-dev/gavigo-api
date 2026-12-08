@@ -1,6 +1,6 @@
 import { Model, Document, UpdateQuery } from 'mongoose'
-import { QueryOptions } from '@/shared/utils/queryParser'
-import { buildCustomFilters } from '@/shared/utils/buildCustomFilters'
+import { QueryOptions } from '@/shared/utils/query-parser'
+import { buildCustomFilters } from '@/shared/utils/build-custom-filters'
 
 interface Paginated<T> {
     items: T[]

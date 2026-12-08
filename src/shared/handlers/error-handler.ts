@@ -1,12 +1,12 @@
 import { ErrorRequestHandler } from 'express'
-import { ApiError } from '@/shared/classes/ApiError.class'
+import { ApiError } from '@/shared/classes/api-error.class'
 import { INTERNAL_ERROR } from '@/shared/constants/errors'
-import { ErrorDataConstant } from './types/ErrorTypes'
+import { ErrorDataConstant } from './types/error-types'
 
 export const dispatchError = (
     errorData: ErrorDataConstant,
     errors?: Record<string, string>
-) => {
+): never => {
     throw new ApiError(errorData, errors)
 }
 

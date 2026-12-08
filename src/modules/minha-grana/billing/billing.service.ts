@@ -1,5 +1,5 @@
-import { dispatchError } from '@/shared/handlers/ErrorHandler'
-import { QueryOptions } from '@/shared/utils/queryParser'
+import { dispatchError } from '@/shared/handlers/error-handler'
+import { QueryOptions } from '@/shared/utils/query-parser'
 import { ITEM_NOT_FOUND, OPERATION_NOT_ALLOWED } from '@/shared/constants/errors'
 import { BillingCreate, BillingCreateBody, BillingUpdate } from './billing.entity'
 import { billingRepository } from './billing.repository'

@@ -1,7 +1,7 @@
 import { INTERNAL_ERROR } from '@/shared/constants/errors'
-import { ApiError } from '@/shared/classes/ApiError.class'
-import { dispatchError } from './ErrorHandler'
-import { ResponseHandler } from './types/ResponseHandlerTypes'
+import { ApiError } from '@/shared/classes/api-error.class'
+import { dispatchError } from './error-handler'
+import { ResponseHandler } from './types/response-handler-types'
 
 export const responseHandler: ResponseHandler.Instance =
     (callback) => async (req, res, next) => {

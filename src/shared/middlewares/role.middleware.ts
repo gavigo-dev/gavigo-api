@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from 'express'
 import { UserRole } from '@/modules/user/user.entity'
-import { dispatchError } from '@/shared/handlers/ErrorHandler'
+import { dispatchError } from '@/shared/handlers/error-handler'
 import { INTERNAL_ERROR, USER_ROLE_ANAUTHORIZED } from '@/shared/constants/errors'
-import { ApiError } from '@/shared/classes/ApiError.class'
+import { ApiError } from '@/shared/classes/api-error.class'
 
 export const authorizeRoles =
     (...allowedRoles: UserRole[]) =>

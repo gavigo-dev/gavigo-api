@@ -1,4 +1,4 @@
-import { ErrorDataConstant } from '@/shared/handlers/types/ErrorTypes'
+import { ErrorDataConstant } from '@/shared/handlers/types/error-types'
 
 // general
 export const INTERNAL_ERROR: ErrorDataConstant = {

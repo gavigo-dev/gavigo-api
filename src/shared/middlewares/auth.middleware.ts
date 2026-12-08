@@ -1,13 +1,13 @@
 import { NextFunction, Request, Response } from 'express'
 import { authenticate } from '@/modules/auth/auth.service'
-import { ApiError } from '@/shared/classes/ApiError.class'
+import { ApiError } from '@/shared/classes/api-error.class'
 import {
     INTERNAL_ERROR,
     INVALID_TOKEN,
     NO_TOKEN_PROVIDED,
     UNAUTHORIZED_TOKEN
 } from '@/shared/constants/errors'
-import { dispatchError } from '@/shared/handlers/ErrorHandler'
+import { dispatchError } from '@/shared/handlers/error-handler'
 
 export const requireAuth = async (
     req: Request,

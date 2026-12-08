@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-import dbConfig from '@/config/database'
+import { getConnection } from '@/config/database'
 
 const RefreshTokenSchema = new mongoose.Schema(
     {
@@ -10,7 +10,6 @@ const RefreshTokenSchema = new mongoose.Schema(
     { timestamps: true }
 )
 
-const conn = dbConfig.connect('users-api')
-const model = conn.model('RefreshToken', RefreshTokenSchema)
+const model = getConnection('users-api').model('RefreshToken', RefreshTokenSchema)
 
 export default model

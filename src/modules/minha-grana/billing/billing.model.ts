@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-import dbConfig from '@/config/database'
+import { getConnection } from '@/config/database'
 
 const billItemSchema = new mongoose.Schema(
     {
@@ -40,7 +40,6 @@ const schema = new mongoose.Schema(
     { timestamps: true }
 )
 
-const conn = dbConfig.connect('minha-grana-api')
-const model = conn.model('Billing', schema)
+const model = getConnection('minha-grana-api').model('Billing', schema)
 
 export default model

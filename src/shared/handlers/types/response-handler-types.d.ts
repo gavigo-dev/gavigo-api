@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express'
-import { ErrorData, ErrorDataConstant } from './ErrorTypes'
+import { ErrorData, ErrorDataConstant } from './error-types'
 
 export namespace ResponseHandler {
     export type ResponseObject = {
