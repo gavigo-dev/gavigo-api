@@ -1,7 +1,7 @@
 import RefreshTokenModel from './refreshToken.model'
 import { JwtPayload } from 'jsonwebtoken'
-import { AuthUtils } from '@/core/classes/AuthUtils.class'
-import { ApiError } from '@/core/classes/ApiError.class'
+import { AuthUtils } from '@/shared/classes/AuthUtils.class'
+import { ApiError } from '@/shared/classes/ApiError.class'
 import { dispatchError } from '@/shared/handlers/ErrorHandler'
 import { userRepository } from '../user/user.repository'
 import {
@@ -16,7 +16,7 @@ import {
     SIGNUP_DUPLICATE,
     SIGNUP_ERROR,
     USER_NOT_FOUND
-} from '../../core/constants/errors'
+} from '../../shared/constants/errors'
 
 const createTokens = async (userId: string, role: string = 'user') => {
     try {

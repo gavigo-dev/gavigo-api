@@ -1,4 +1,4 @@
-import { ITEM_NOT_FOUND, OPERATION_NOT_ALLOWED } from '@/core/constants/errors'
+import { ITEM_NOT_FOUND, OPERATION_NOT_ALLOWED } from '@/shared/constants/errors'
 import { dispatchError } from '@/shared/handlers/ErrorHandler'
 import { QueryOptions } from '@/shared/utils/queryParser'
 import {

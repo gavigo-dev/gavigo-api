@@ -1,4 +1,4 @@
-import { BaseRepository } from '@/core/repositories/base.repository'
+import { BaseRepository } from '@/shared/repositories/base.repository'
 import TransactionModel from './transaction.model'
 import { toTransactionDTO, TransactionCreate, TransactionDTO, TransactionUpdate } from './transaction.entity'
 

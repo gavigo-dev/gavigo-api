@@ -1,7 +1,7 @@
 import { dispatchError } from '@/shared/handlers/ErrorHandler'
 import { GeminiCountTokensSchema, GeminiMessageSchema } from './gemini.schema'
 import { GoogleGenAI } from '@google/genai'
-import { BAD_REQUEST } from '@/core/constants/errors'
+import { BAD_REQUEST } from '@/shared/constants/errors'
 
 let genAI: GoogleGenAI
 
