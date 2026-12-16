@@ -1,14 +1,20 @@
 import mongoose, { type Connection } from 'mongoose'
 
-export type DatabaseName = 'users-api' | 'minha-grana-api' | 'disney-api'
+export type DatabaseName =
+    | 'users-api'
+    | 'minha-grana-api'
+    | 'disney-api'
+    | 'simple-chat-api'
 
 const connections: Record<DatabaseName, Connection> = {
     'users-api': mongoose.createConnection(),
     'minha-grana-api': mongoose.createConnection(),
-    'disney-api': mongoose.createConnection()
+    'disney-api': mongoose.createConnection(),
+    'simple-chat-api': mongoose.createConnection()
 }
 
-const connectionPromises: Partial<Record<DatabaseName, Promise<Connection>>> = {}
+const connectionPromises: Partial<Record<DatabaseName, Promise<Connection>>> =
+    {}
 
 export function getConnection(dbName: DatabaseName): Connection {
     return connections[dbName]
@@ -31,15 +37,15 @@ export async function connectAll(): Promise<void> {
                 return
             }
 
-            const connectionPromise = connection.openUri(uri, { dbName }).catch(
-                (error: unknown) => {
+            const connectionPromise = connection
+                .openUri(uri, { dbName })
+                .catch((error: unknown) => {
                     delete connectionPromises[dbName]
                     throw new Error(
                         `Failed to connect to database "${dbName}"`,
                         { cause: error }
                     )
-                }
-            )
+                })
             connectionPromises[dbName] = connectionPromise
             await connectionPromise
         })
