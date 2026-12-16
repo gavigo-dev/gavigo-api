@@ -1,51 +1,61 @@
-import { z } from 'zod'
-import {
-    WorkspaceCreateSchema,
-    WorkspaceUpdateSchema
-} from './workspace.schema'
+import { Types } from 'mongoose'
+
+export interface WorkspaceMember {
+    userId: Types.ObjectId
+    role: 'owner' | 'editor' | 'viewer'
+}
+
+export interface WorkspaceCategory {
+    id: string
+    name: string
+    kind: 'income' | 'expense'
+    color: string
+    icon: string
+}
+
+export interface WorkspacePaymentMethod {
+    id: string
+    name: string
+}
+
+export interface WorkspaceSettings {
+    currency: string
+    initialMonth: number
+}
 
 export interface Workspace {
-    _id: string
+    _id: Types.ObjectId
     code: string
-    owner: string
-    name?: string
-    description?: string
-    members: string[]
-    categories: string[]
-    createdAt?: Date
-    updatedAt?: Date
+    name: string
+    members: WorkspaceMember[]
+    categories: WorkspaceCategory[]
+    paymentMethods: WorkspacePaymentMethod[]
+    settings: WorkspaceSettings
+    createdAt: Date
+    updatedAt: Date
 }
 
-export interface WorkspaceDTO {
-    _id: string
+export type WorkspaceCreate = Pick<
+    Workspace,
+    'name' | 'categories' | 'paymentMethods' | 'settings'
+> & {
     code: string
-    owner: string
-    name?: string
-    description?: string
-    members: string[]
-    categories: string[]
-    createdAt?: Date
-    updatedAt?: Date
+    members: Array<
+        Omit<WorkspaceMember, 'userId'> & { userId: string | Types.ObjectId }
+    >
 }
 
-export interface WorkspaceCreateBody
-    extends z.input<typeof WorkspaceCreateSchema> {}
-export interface WorkspaceCreate extends WorkspaceCreateBody {
-    owner: string
-    code: string
-}
-export interface WorkspaceUpdate
-    extends z.input<typeof WorkspaceUpdateSchema> {}
+export type WorkspaceUpdate = Partial<Omit<WorkspaceCreate, 'code' | 'members'>>
 
-export function toWorkspaceDTO(workspace: Workspace): WorkspaceDTO {
+export function toWorkspaceDTO(workspace: Workspace) {
     return {
         _id: workspace._id,
         code: workspace.code,
-        owner: workspace.owner,
         name: workspace.name,
-        description: workspace.description,
         members: workspace.members,
         categories: workspace.categories,
+        paymentMethods: workspace.paymentMethods,
+        settings: workspace.settings,
         createdAt: workspace.createdAt,
         updatedAt: workspace.updatedAt
     }

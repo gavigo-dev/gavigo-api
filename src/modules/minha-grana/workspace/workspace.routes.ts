@@ -8,7 +8,7 @@ router.get('/', requireAuth, controller.find)
 
 router.get('/findById/:id', requireAuth, controller.findById)
 
-router.get('/findByUserId/:id', requireAuth, controller.findByUserId)
+router.get('/findByUserId', requireAuth, controller.findByUserId)
 
 router.post('/create', requireAuth, controller.create)
 

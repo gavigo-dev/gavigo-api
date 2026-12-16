@@ -3,13 +3,12 @@ import WorkspaceModel from './workspace.model'
 import {
     toWorkspaceDTO,
     WorkspaceCreate,
-    WorkspaceDTO,
     WorkspaceUpdate
 } from './workspace.entity'
 
 class WorkspaceRepository extends BaseRepository<
     (typeof WorkspaceModel)['prototype'],
-    WorkspaceDTO,
+    ReturnType<typeof toWorkspaceDTO>,
     WorkspaceCreate,
     WorkspaceUpdate
 > {
@@ -18,7 +17,7 @@ class WorkspaceRepository extends BaseRepository<
     }
 
     async findByUserId(userId: string) {
-        return this.model.findOne({ owner: userId.toString() }).exec()
+        return this.model.find({ 'members.userId': userId }).exec()
     }
 }
 
