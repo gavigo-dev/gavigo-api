@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-import dbConfig from '@/config/database'
+import { getConnection } from '@/config/database'
 
 const translationSchema = new mongoose.Schema(
     {
@@ -30,7 +30,6 @@ const schema = new mongoose.Schema(
     { timestamps: true }
 )
 
-const conn = dbConfig.connect('disney-api')
-const model = conn.model('Movie', schema)
+const model = getConnection('disney-api').model('Movie', schema)
 
 export default model

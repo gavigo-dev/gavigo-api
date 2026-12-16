@@ -1,4 +1,4 @@
-import { responseHandler } from '@/shared/handlers/ResponseHandler'
+import { responseHandler } from '@/shared/handlers/response-handler'
 import {
     loginUser,
     logoutUser,

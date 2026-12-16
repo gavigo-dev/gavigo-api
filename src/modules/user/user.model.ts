@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-import dbConfig from '@/config/database'
+import { getConnection } from '@/config/database'
 
 const schema = new mongoose.Schema(
     {
@@ -30,7 +30,6 @@ const schema = new mongoose.Schema(
     { timestamps: true }
 )
 
-const conn = dbConfig.connect('users-api')
-const model = conn.model('User', schema)
+const model = getConnection('users-api').model('User', schema)
 
 export default model

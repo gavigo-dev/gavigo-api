@@ -1,12 +1,14 @@
 import express from 'express'
-import categoryRouter from './category/category.routes'
+import workspaceRouter from './workspace/workspace.routes'
+import planRouter from './plan/plan.routes'
 import transactionRouter from './transaction/transaction.routes'
-import billingRouter from './billing/billing.routes'
 
 const router = express.Router()
 
-router.use('/category', categoryRouter)
+router.use('/workspace', workspaceRouter)
+
+router.use('/plan', planRouter)
+
 router.use('/transaction', transactionRouter)
-router.use('/billing', billingRouter)
 
 export default router

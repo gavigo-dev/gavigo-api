@@ -1,27 +1,21 @@
 import { z } from 'zod'
 
-const transactionTypeEnum = z.enum(['income', 'expense'])
-const paymentMethodEnum = z.enum(['credit', 'pix', 'cash'])
+const objectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, 'invalid ObjectId')
 
 export const TransactionCreateSchema = z.object({
-    type: transactionTypeEnum,
-    name: z.string(),
-    amount: z.number(),
-    date: z.string(),
-    paymentMethod: paymentMethodEnum,
-    dueDate: z.string(),
-    categoryId: z.string()
+    workspaceId: objectIdSchema,
+    planId: objectIdSchema.optional(),
+    categoryId: z.string().trim().min(1),
+    kind: z.enum(['income', 'expense']),
+    amount: z.number().positive(),
+    paymentMethodId: z.string().trim().min(1),
+    description: z.string().trim().min(1),
+    date: z.coerce.date()
 })
 
-export const TransactionUpdateSchema = z.object({
-    type: transactionTypeEnum.optional(),
-    name: z.string().optional(),
-    amount: z.number().optional(),
-    date: z.string().optional(),
-    paymentMethod: paymentMethodEnum.optional(),
-    dueDate: z.string().optional(),
-    categoryId: z.string().optional()
-})
+export const TransactionUpdateSchema = TransactionCreateSchema.omit({
+    workspaceId: true
+}).partial()
 
 export const TransactionFindByIdSchema = z.object({
     id: z.string()

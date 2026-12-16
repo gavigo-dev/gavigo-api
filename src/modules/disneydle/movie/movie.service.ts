@@ -1,8 +1,8 @@
 import moment, { Moment } from 'moment'
 import seedrandom from 'seedrandom'
 import fileUpload from 'express-fileupload'
-import { dispatchError } from '@/shared/handlers/ErrorHandler'
-import { QueryOptions } from '@/shared/utils/queryParser'
+import { dispatchError } from '@/shared/handlers/error-handler'
+import { QueryOptions } from '@/shared/utils/query-parser'
 import {
     MovieCreate,
     MovieDTO,
@@ -16,8 +16,8 @@ import {
     ITEM_NOT_FOUND,
     LANGUAGE_NOT_PROVIDED,
     OPERATION_NOT_ALLOWED
-} from '@/core/constants/errors'
-import { GoogleUtils } from '@/core/classes/GoogleUtils'
+} from '@/shared/constants/errors'
+import { GoogleUtils } from '@/shared/classes/google-utils'
 
 const guessStatus = {
     CORRECT: 'correct',

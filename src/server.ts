@@ -3,7 +3,8 @@ import cors from 'cors'
 import fileUpload from 'express-fileupload'
 
 import mainRouter from './main-router'
-import { errorHandler } from './shared/handlers/ErrorHandler'
+import { errorHandler } from './shared/handlers/error-handler'
+import { routeNotFound } from './shared/middlewares/unkown-route.middleware'
 
 const app = express()
 
@@ -21,6 +22,8 @@ app.use(
 app.use(mainRouter)
 
 app.use(express.static('public'))
+
+app.use(routeNotFound)
 
 // Global error handler (should be the LAST middleware)
 app.use(errorHandler)

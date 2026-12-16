@@ -1,21 +1,14 @@
 {
     "compilerOptions": {
         "module": "esnext",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "target": "esnext",
-        "baseUrl": "./",
         "paths": {
-            "@/*": [
-                "./src/*"
-            ],
-            "~/*": [
-                "./*"
-            ]
+            "@/*": ["./src/*"],
+            "~/*": ["./*"]
         },
         "rootDir": ".",
-        "typeRoots": [
-            "./src/@types"
-        ],
+        "typeRoots": ["./src/@types"],
         "esModuleInterop": true,
         "skipLibCheck": true,
         "strict": true,

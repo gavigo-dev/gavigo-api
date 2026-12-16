@@ -11,19 +11,19 @@ src/
 │   │   ├── auth.controller.ts
 │   │   ├── auth.service.ts
 │   │   ├── auth.schema.ts
-│   │   ├── refreshToken.model.ts
+│   │   ├── refresh-token.model.ts
 ├── shared/
 │   ├── handlers/
-│   │   ├── ErrorHandler.ts
-│   │   ├── ResponseHandler.ts
+│   │   ├── error-handler.ts
+│   │   ├── response-handler.ts
 │   ├── middlewares/
 │   │   ├── auth/
 │   │   └── validation/
 │   ├── utils/
 │   │   ├── auth.utils.ts
 │   │   └── query/
-│   │       ├── queryParser.ts
-│   │       ├── buildCustomFilters.ts
+│   │       ├── query-parser.ts
+│   │       ├── build-custom-filters.ts
 │   ├── types/
 │       ├── global.d.ts
 ├── core/

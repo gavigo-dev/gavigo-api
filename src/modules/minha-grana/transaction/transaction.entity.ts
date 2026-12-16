@@ -1,54 +1,52 @@
-import { z } from 'zod'
-import { TransactionCreateSchema, TransactionUpdateSchema } from './transaction.schema'
-
-export type TransactionType = 'income' | 'expense'
-export type PaymentMethod = 'credit' | 'pix' | 'cash'
+import { Types } from 'mongoose'
 
 export interface Transaction {
-    _id: string
-    type: TransactionType
-    name: string
-    amount: number
-    date: string
-    paymentMethod: PaymentMethod
-    dueDate: string
+    _id: Types.ObjectId
+    workspaceId: Types.ObjectId
+    planId?: Types.ObjectId
     categoryId: string
-    userId: string
-    createdAt?: Date
-    updatedAt?: Date
-}
-
-export interface TransactionDTO {
-    _id: string
-    type: TransactionType
-    name: string
+    kind: 'income' | 'expense'
     amount: number
-    date: string
-    paymentMethod: PaymentMethod
-    dueDate: string
-    categoryId: string
-    userId: string
-    createdAt?: Date
-    updatedAt?: Date
+    paymentMethodId: string
+    description: string
+    date: Date
+    createdBy: Types.ObjectId
+    createdAt: Date
+    updatedAt: Date
 }
 
-export interface TransactionCreateBody extends z.input<typeof TransactionCreateSchema> {}
-export interface TransactionCreate extends TransactionCreateBody {
-    userId: string
+export type TransactionCreate = Pick<
+    Transaction,
+    | 'categoryId'
+    | 'kind'
+    | 'amount'
+    | 'paymentMethodId'
+    | 'description'
+    | 'date'
+> & {
+    workspaceId: Types.ObjectId | string
+    planId?: Types.ObjectId | string
+    createdBy: Types.ObjectId | string
 }
-export interface TransactionUpdate extends z.input<typeof TransactionUpdateSchema> {}
 
-export function toTransactionDTO(transaction: Transaction): TransactionDTO {
+export type TransactionUpdate = Partial<
+    Omit<TransactionCreate, 'workspaceId' | 'createdBy'> & {
+        planId?: Types.ObjectId | string
+    }
+>
+
+export function toTransactionDTO(transaction: Transaction) {
     return {
         _id: transaction._id,
-        type: transaction.type,
-        name: transaction.name,
-        amount: transaction.amount,
-        date: transaction.date,
-        paymentMethod: transaction.paymentMethod,
-        dueDate: transaction.dueDate,
+        workspaceId: transaction.workspaceId,
+        planId: transaction.planId,
         categoryId: transaction.categoryId,
-        userId: transaction.userId,
+        kind: transaction.kind,
+        amount: transaction.amount,
+        paymentMethodId: transaction.paymentMethodId,
+        description: transaction.description,
+        date: transaction.date,
+        createdBy: transaction.createdBy,
         createdAt: transaction.createdAt,
         updatedAt: transaction.updatedAt
     }

@@ -1,4 +1,8 @@
 import serverless from 'serverless-http'
 import { viteNodeApp as app } from '../src/server'
+import { connectAll } from '../src/config/database'
 
-export const handler = serverless(app)
+const serverlessHandler = serverless(app)
+
+export const handler = (...args: Parameters<typeof serverlessHandler>) =>
+    connectAll().then(() => serverlessHandler(...args))
